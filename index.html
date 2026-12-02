@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chronos | Gestión Consciente de 1.440 Minutos</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- =========================================================
+       LAYOUT PRINCIPAL (Sidebar fijo a la izquierda + Área derecha)
+       ========================================================= -->
+  <div class="layout">
+
+    <!-- BARRA LATERAL IZQUIERDA (Navegación limpia) -->
+    <aside class="sidebar" id="sidebar">
+      <div class="marca">
+        <span class="logo-punto"></span>
+        <h1>Chronos</h1>
+      </div>
+
+      <p class="menu-titulo">MÓDULOS</p>
+      <nav class="menu" aria-label="Navegación principal">
+        <!-- El atributo data-vista conecta cada botón con el ID de su sección -->
+        <button class="nav-item active" data-vista="mod-presupuesto">Presupuesto (1.440m)</button>
+        <button class="nav-item" data-vista="mod-prioridades">Prioridades Semanales</button>
+        <button class="nav-item" data-vista="mod-planificador">Planificador</button>
+        <button class="nav-item" data-vista="mod-auditoria">Auditoría</button>
+        <button class="nav-item" data-vista="mod-revision">Revisión Semanal</button>
+      </nav>
+
+      <div class="sidebar-pie">
+        <small>Base diaria estricta</small>
+        <strong>1.440 minutos</strong>
+      </div>
+    </aside>
+
+    <!-- ÁREA PRINCIPAL DERECHA -->
+    <div class="principal">
+
+      <!-- BARRA SUPERIOR CON ACCESO AL PERFIL -->
+      <header class="topbar">
+        <div class="topbar-izq">
+          <button class="btn-menu-movil" id="btnMenuMovil" aria-label="Abrir menú">☰</button>
+          <span class="ruta-actual" id="tituloVista">Presupuesto Diario</span>
+        </div>
+
+        <div class="topbar-der">
+          <div class="pildora-tiempo">
+            Disponible: <strong id="headerDisponibles">1.440 min</strong>
+          </div>
+
+          <!-- Botón de acceso rápido al perfil del usuario -->
+          <button class="btn-perfil" id="btnAbrirPerfil" title="Configurar perfil">
+            <span class="avatar" id="avatarIniciales">U</span>
+            <span id="headerNombreUsuario">Mi Perfil</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- CONTENIDO DINÁMICO DE LOS 5 MÓDULOS -->
+      <main class="contenido">
+
+        <!-- MÓDULO 1: PRESUPUESTO DIARIO (1.440 MIN) -->
+        <section id="mod-presupuesto" class="vista activa">
+          <div class="encabezado-seccion">
+            <h2>Presupuesto Diario (1.440 min)</h2>
+            <p>Descuenta tus horas de descanso y compromisos fijos para conocer tu saldo real disponible.</p>
+          </div>
+
+          <div class="grid-kpi">
+            <article class="kpi">
+              <span>Presupuesto base</span>
+              <strong>1.440 min</strong>
+            </article>
+            <article class="kpi">
+              <span>Compromisos fijos</span>
+              <strong id="kpiCompromisos">0 min</strong>
+            </article>
+            <article class="kpi kpi-foco">
+              <span>Saldo disponible hoy</span>
+              <strong id="kpiDisponibles">1.440 min</strong>
+            </article>
+          </div>
+
+          <article class="tarjeta">
+            <h3>Compromisos fijos diarios</h3>
+            <form id="formCompromiso" class="form-linea">
+              <input type="text" id="compNombre" placeholder="Ej. Sueño y descanso (8h)" required>
+              <input type="number" id="compMinutos" placeholder="Minutos (Ej. 480)" min="1" max="1440" required>
+              <button type="submit" class="btn-primario">Agregar</button>
+            </form>
+            <p id="alertaPresupuesto" class="alerta oculta"></p>
+
+            <div class="tabla-contenedor">
+              <table class="tabla">
+                <thead>
+                  <tr>
+                    <th>Compromiso fijo</th>
+                    <th>Minutos / día</th>
+                    <th>Acción</th>
+                  </tr>
+                </thead>
+                <tbody id="listaCompromisos"></tbody>
+              </table>
+            </div>
+          </article>
+        </section>
+
+        <!-- MÓDULO 2: PRIORIDADES SEMANALES (ENTRE 2 Y 4) -->
+        <section id="mod-prioridades" class="vista">
+          <div class="encabezado-seccion">
+            <h2>Prioridades Semanales</h2>
+            <p>Mantén entre <strong>2 y 4 prioridades activas</strong> simultáneamente para evitar dispersión.</p>
+          </div>
+
+          <article class="tarjeta">
+            <form id="formPrioridad" class="form-linea">
+              <input type="text" id="prioNombre" placeholder="Ej. Desarrollo Front-End" required>
+              <input type="number" id="prioMetaMin" placeholder="Meta semanal en min (Ej. 300)" min="1" required>
+              <button type="submit" class="btn-primario">Añadir prioridad</button>
+            </form>
+            <p id="alertaPrioridades" class="alerta oculta"></p>
+
+            <div class="tabla-contenedor">
+              <table class="tabla">
+                <thead>
+                  <tr>
+                    <th>Prioridad</th>
+                    <th>Meta semanal</th>
+                    <th>Estado</th>
+                    <th>Control</th>
+                  </tr>
+                </thead>
+                <tbody id="listaPrioridades"></tbody>
+              </table>
+            </div>
+          </article>
+        </section>
+
+        <!-- MÓDULO 3: PLANIFICADOR Y REGISTRO DE ACTIVIDADES -->
+        <section id="mod-planificador" class="vista">
+          <div class="encabezado-seccion">
+            <h2>Planificador de Bloques</h2>
+            <p>Programa tus actividades validando coherencia horaria y ausencia de cruces en la misma fecha.</p>
+          </div>
+
+          <article class="tarjeta">
+            <form id="formActividad" class="form-grid">
+              <label>Nombre de la actividad
+                <input type="text" id="actNombre" placeholder="Ej. Estudiar JavaScript" required>
+              </label>
+              <label>Fecha
+                <input type="date" id="actFecha" required>
+              </label>
+              <label>Hora inicial
+                <input type="time" id="actInicio" required>
+              </label>
+              <label>Hora final
+                <input type="time" id="actFin" required>
+              </label>
+              <label>Categoría
+                <select id="actCategoria" required>
+                  <option value="">Selecciona una categoría...</option>
+                  <option value="Estudio">Estudio</option>
+                  <option value="Trabajo">Trabajo</option>
+                  <option value="Salud y Deporte">Salud y Deporte</option>
+                  <option value="Familia y Hogar">Familia y Hogar</option>
+                  <option value="Ocio / Distracción">Ocio / Distracción</option>
+                </select>
+              </label>
+              <label>Prioridad asociada
+                <select id="actPrioridad">
+                  <option value="">Sin prioridad asociada</option>
+                </select>
+              </label>
+              <button type="submit" class="btn-primario span-completo">Agendar bloque</button>
+            </form>
+            <p id="alertaActividad" class="alerta oculta"></p>
+          </article>
+
+          <article class="tarjeta">
+            <div class="cabecera-tabla">
+              <h3>Bloques programados</h3>
+              <select id="filtroCategoria">
+                <option value="">Todas las categorías</option>
+                <option value="Estudio">Estudio</option>
+                <option value="Trabajo">Trabajo</option>
+                <option value="Salud y Deporte">Salud y Deporte</option>
+                <option value="Familia y Hogar">Familia y Hogar</option>
+                <option value="Ocio / Distracción">Ocio / Distracción</option>
+              </select>
+            </div>
+
+            <div class="tabla-contenedor">
+              <table class="tabla">
+                <thead>
+                  <tr>
+                    <th>Fecha</th>
+                    <th>Horario</th>
+                    <th>Duración</th>
+                    <th>Actividad</th>
+                    <th>Categoría</th>
+                    <th>Prioridad</th>
+                    <th>Acción</th>
+                  </tr>
+                </thead>
+                <tbody id="listaActividades"></tbody>
+              </table>
+            </div>
+          </article>
+        </section>
+
+        <!-- MÓDULO 4: AUDITORÍA Y ELIMINACIÓN CONSCIENTE -->
+        <section id="mod-auditoria" class="vista">
+          <div class="encabezado-seccion">
+            <h2>Auditoría Semanal</h2>
+            <p>Evalúa la distribución por categoría y decide qué actividades mantener, reducir o eliminar.</p>
+          </div>
+
+          <article class="tarjeta">
+            <h3>Tiempo invertido por categoría</h3>
+            <div id="resumenCategorias" class="lista-barras"></div>
+          </article>
+
+          <article class="tarjeta">
+            <h3>Decisiones de optimización</h3>
+            <p id="alertaAuditoria" class="alerta oculta"></p>
+            <div class="tabla-contenedor">
+              <table class="tabla">
+                <thead>
+                  <tr>
+                    <th>Actividad</th>
+                    <th>Actual (min)</th>
+                    <th>Acción</th>
+                    <th>Nueva meta (min)</th>
+                    <th>Confirmar</th>
+                  </tr>
+                </thead>
+                <tbody id="listaAuditoria"></tbody>
+              </table>
+            </div>
+          </article>
+        </section>
+
+        <!-- MÓDULO 5: REVISIÓN SEMANAL (PLANEADO VS EJECUTADO) -->
+        <section id="mod-revision" class="vista">
+          <div class="encabezado-seccion">
+            <h2>Revisión Semanal</h2>
+            <p>Contraste entre el tiempo planeado por prioridad frente a los minutos realmente ejecutados.</p>
+          </div>
+
+          <article class="tarjeta">
+            <div class="tabla-contenedor">
+              <table class="tabla">
+                <thead>
+                  <tr>
+                    <th>Prioridad activa</th>
+                    <th>Planeado (min)</th>
+                    <th>Ejecutado (min)</th>
+                    <th>Cumplimiento</th>
+                  </tr>
+                </thead>
+                <tbody id="listaRevision"></tbody>
+              </table>
+            </div>
+          </article>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       VENTANA MODAL DE PERFIL (Se abre desde la barra superior)
+       ========================================================= -->
+  <div class="modal-fondo oculto" id="modalPerfil">
+    <div class="modal-caja">
+      <div class="modal-cabecera">
+        <h3>Perfil del Usuario</h3>
+        <button class="btn-cerrar" id="btnCerrarPerfil" aria-label="Cerrar">✕</button>
+      </div>
+      <form id="formPerfil" class="form-columna">
+        <label>Nombre completo
+          <input type="text" id="perfilNombre" placeholder="Ej. David Vargas" required>
+        </label>
+        <label>Rol o ocupación
+          <input type="text" id="perfilRol" placeholder="Ej. Estudiante de Ingeniería de Software">
+        </label>
+        <label>Enfoque principal de la semana
+          <input type="text" id="perfilObjetivo" placeholder="Ej. Avanzar en proyectos y mantener disciplina">
+        </label>
+        <button type="submit" class="btn-primario">Guardar perfil</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
