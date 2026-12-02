@@ -1,0 +1,534 @@
+/* =========================================================
+   1. PALETA DE COLORES (Psicología de calma, foco y orden)
+   ========================================================= */
+:root {
+  --fondo-app: #f8fafc;        /* Gris alabastro: descanso visual */
+  --blanco: #ffffff;           /* Superficies limpias */
+  --pizarra: #1e293b;          /* Azul pizarra oscuro: autoridad y sobriedad */
+  --acento: #2563eb;           /* Azul cobalto: claridad mental y concentración */
+  --acento-suave: #eff6ff;     /* Fondo sutil para elementos activos */
+  --texto: #0f172a;            /* Contraste alto legible */
+  --texto-suave: #64748b;      /* Gris neutro para textos secundarios */
+  --borde: #e2e8f0;            /* Líneas divisorias sutiles */
+  --exito: #059669;            /* Verde esmeralda: progreso y logro */
+  --exito-fondo: #ecfdf5;
+  --error: #dc2626;            /* Rojo controlado para alertas */
+  --error-fondo: #fef2f2;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  background-color: var(--fondo-app);
+  color: var(--texto);
+  line-height: 1.5;
+}
+
+/* =========================================================
+   2. ESTRUCTURA PRINCIPAL (Sidebar izquierdo + Contenido)
+   ========================================================= */
+.layout {
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  min-height: 100vh;
+}
+
+.sidebar {
+  background-color: var(--blanco);
+  border-right: 1px solid var(--borde);
+  padding: 1.5rem 1rem;
+  display: flex;
+  flex-direction: column;
+}
+
+.marca {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0 0.6rem 1.5rem;
+  border-bottom: 1px solid var(--borde);
+}
+
+.logo-punto {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background-color: var(--acento);
+}
+
+.marca h1 {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--pizarra);
+  letter-spacing: -0.5px;
+}
+
+.menu-titulo {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--texto-suave);
+  letter-spacing: 0.08em;
+  margin: 1.5rem 0 0.6rem 0.6rem;
+}
+
+.menu {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.nav-item {
+  background: transparent;
+  border: none;
+  text-align: left;
+  padding: 0.7rem 0.85rem;
+  border-radius: 8px;
+  font-size: 0.92rem;
+  font-weight: 500;
+  color: var(--texto-suave);
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+
+.nav-item:hover {
+  background-color: var(--fondo-app);
+  color: var(--texto);
+}
+
+.nav-item.active {
+  background-color: var(--acento-suave);
+  color: var(--acento);
+  font-weight: 600;
+}
+
+.sidebar-pie {
+  margin-top: auto;
+  padding: 0.9rem;
+  background-color: var(--fondo-app);
+  border-radius: 8px;
+  border: 1px solid var(--borde);
+}
+
+.sidebar-pie small {
+  display: block;
+  color: var(--texto-suave);
+  font-size: 0.78rem;
+}
+
+.sidebar-pie strong {
+  color: var(--pizarra);
+  font-size: 0.95rem;
+}
+
+/* =========================================================
+   3. BARRA SUPERIOR Y ACCESO A PERFIL
+   ========================================================= */
+.principal {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.topbar {
+  height: 64px;
+  background-color: var(--blanco);
+  border-bottom: 1px solid var(--borde);
+  padding: 0 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.topbar-izq {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+.btn-menu-movil {
+  display: none;
+  background: none;
+  border: none;
+  font-size: 1.3rem;
+  cursor: pointer;
+  color: var(--pizarra);
+}
+
+.ruta-actual {
+  font-weight: 600;
+  color: var(--pizarra);
+  font-size: 0.95rem;
+}
+
+.topbar-der {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.pildora-tiempo {
+  background-color: var(--acento-suave);
+  color: var(--acento);
+  padding: 0.4rem 0.85rem;
+  border-radius: 99px;
+  font-size: 0.85rem;
+}
+
+.btn-perfil {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  background: var(--blanco);
+  border: 1px solid var(--borde);
+  padding: 0.35rem 0.75rem 0.35rem 0.4rem;
+  border-radius: 99px;
+  cursor: pointer;
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: var(--texto);
+}
+
+.btn-perfil:hover {
+  border-color: var(--acento);
+}
+
+.avatar {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background-color: var(--pizarra);
+  color: var(--blanco);
+  display: grid;
+  place-items: center;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+/* =========================================================
+   4. CONTENIDO, TARJETAS Y KPIs
+   ========================================================= */
+.contenido {
+  max-width: 1050px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 2rem;
+}
+
+.vista {
+  display: none;
+}
+
+.vista.activa {
+  display: block;
+}
+
+.encabezado-seccion {
+  margin-bottom: 1.5rem;
+}
+
+.encabezado-seccion h2 {
+  font-size: 1.45rem;
+  color: var(--pizarra);
+  margin-bottom: 0.25rem;
+}
+
+.encabezado-seccion p {
+  color: var(--texto-suave);
+  font-size: 0.92rem;
+}
+
+.grid-kpi {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.kpi {
+  background: var(--blanco);
+  border: 1px solid var(--borde);
+  border-radius: 10px;
+  padding: 1.1rem 1.25rem;
+}
+
+.kpi span {
+  display: block;
+  font-size: 0.82rem;
+  color: var(--texto-suave);
+  margin-bottom: 0.3rem;
+}
+
+.kpi strong {
+  font-size: 1.55rem;
+  color: var(--pizarra);
+}
+
+.kpi.kpi-foco {
+  border-color: var(--acento);
+  background-color: var(--acento-suave);
+}
+
+.kpi.kpi-foco strong {
+  color: var(--acento);
+}
+
+.tarjeta {
+  background: var(--blanco);
+  border: 1px solid var(--borde);
+  border-radius: 10px;
+  padding: 1.35rem;
+  margin-bottom: 1.25rem;
+}
+
+.tarjeta h3 {
+  font-size: 1rem;
+  color: var(--pizarra);
+  margin-bottom: 1rem;
+}
+
+/* =========================================================
+   5. FORMULARIOS, TABLAS Y BARRAS
+   ========================================================= */
+.form-linea {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.form-linea input {
+  flex: 1;
+  min-width: 180px;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 0.9rem;
+}
+
+.form-columna {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--pizarra);
+}
+
+input, select {
+  padding: 0.6rem 0.8rem;
+  border: 1px solid var(--borde);
+  border-radius: 7px;
+  font-size: 0.92rem;
+  color: var(--texto);
+  background-color: var(--blanco);
+}
+
+input:focus, select:focus {
+  outline: 2px solid var(--acento-suave);
+  border-color: var(--acento);
+}
+
+.btn-primario {
+  background-color: var(--pizarra);
+  color: var(--blanco);
+  border: none;
+  padding: 0.65rem 1.2rem;
+  border-radius: 7px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn-primario:hover {
+  background-color: var(--acento);
+}
+
+.span-completo {
+  grid-column: 1 / -1;
+}
+
+.btn-sec {
+  background: var(--fondo-app);
+  border: 1px solid var(--borde);
+  padding: 0.35rem 0.75rem;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.btn-peligro {
+  background: var(--error-fondo);
+  color: var(--error);
+  border: 1px solid #fecaca;
+  padding: 0.35rem 0.75rem;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.cabecera-tabla {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+  margin-bottom: 0.8rem;
+}
+
+.tabla-contenedor {
+  overflow-x: auto;
+}
+
+.tabla {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 0.6rem;
+  font-size: 0.9rem;
+}
+
+.tabla th, .tabla td {
+  text-align: left;
+  padding: 0.75rem;
+  border-bottom: 1px solid var(--borde);
+}
+
+.tabla th {
+  color: var(--texto-suave);
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+/* Barras de progreso de Auditoría */
+.lista-barras {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.barra-item span {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.88rem;
+  margin-bottom: 0.3rem;
+}
+
+.barra-fondo {
+  background-color: var(--fondo-app);
+  height: 10px;
+  border-radius: 99px;
+  overflow: hidden;
+}
+
+.barra-relleno {
+  background-color: var(--acento);
+  height: 100%;
+}
+
+/* Alertas */
+.alerta {
+  margin-top: 0.85rem;
+  padding: 0.7rem 0.95rem;
+  border-radius: 7px;
+  font-size: 0.88rem;
+  font-weight: 500;
+}
+
+.alerta.error {
+  background-color: var(--error-fondo);
+  color: var(--error);
+  border: 1px solid #fecaca;
+}
+
+.alerta.ok {
+  background-color: var(--exito-fondo);
+  color: var(--exito);
+  border: 1px solid #a7f3d0;
+}
+
+/* =========================================================
+   6. MODAL DE PERFIL Y RESPONSIVE DESIGN
+   ========================================================= */
+.modal-fondo {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.45);
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  z-index: 20;
+}
+
+.modal-caja {
+  background: var(--blanco);
+  border-radius: 12px;
+  padding: 1.5rem;
+  width: 100%;
+  max-width: 420px;
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+}
+
+.modal-cabecera {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.btn-cerrar {
+  background: none;
+  border: none;
+  font-size: 1.1rem;
+  cursor: pointer;
+  color: var(--texto-suave);
+}
+
+.oculto, .oculta {
+  display: none !important;
+}
+
+@media (max-width: 768px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+
+  .sidebar {
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: 240px;
+    z-index: 15;
+    transform: translateX(-100%);
+    transition: transform 0.2s ease;
+  }
+
+  .sidebar.abierto {
+    transform: translateX(0);
+  }
+
+  .btn-menu-movil {
+    display: block;
+  }
+
+  .topbar {
+    padding: 0 1rem;
+  }
+
+  .contenido {
+    padding: 1.25rem 1rem;
+  }
+}
